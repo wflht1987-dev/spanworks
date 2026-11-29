@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Spanworks — 造桥承重</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #20242c; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  #app { position: relative; width: 1280px; height: 800px; margin: 0 auto; overflow: hidden; }
+  canvas { display: block; width: 1280px; height: 800px; }
+  .panel { position: absolute; background: rgba(24, 26, 34, 0.82); color: #f2f2f5;
+    border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 12px;
+    backdrop-filter: blur(4px); }
+  #hud { top: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 18px;
+    align-items: center; padding: 9px 18px; font-size: 15px; white-space: nowrap; }
+  #hud b { color: #ffd977; }
+  #hud .sep { color: rgba(255,255,255,0.35); }
+  #hud button { background: none; border: none; color: #f2f2f5; font-size: 14px; cursor: pointer; }
+  #toolbar { top: 74px; left: 12px; display: flex; flex-direction: column; gap: 8px; padding: 10px; }
+  #toolbar button, #banner-btns button { background: #2e3440; color: #f2f2f5; border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 9px; padding: 9px 12px; font-size: 15px; cursor: pointer; text-align: left; }
+  #toolbar button:hover, #banner-btns button:hover { background: #3d4456; }
+  #toolbar button.active { background: #2e7d32; border-color: #66bb6a; }
+  #toolbar button:disabled { opacity: 0.45; cursor: default; }
+  #toolbar .group { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 4px; }
+  #levels { display: flex; gap: 6px; }
+  #levels button { flex: 1; text-align: center; padding: 8px 4px; font-size: 13px; }
+  #help { bottom: 12px; left: 50%; transform: translateX(-50%); padding: 8px 16px;
+    font-size: 13px; color: rgba(255,255,255,0.85); white-space: nowrap; }
+  #banner { top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 26px 34px;
+    text-align: center; min-width: 420px; border-width: 3px; }
+  #banner h2 { font-size: 30px; margin-bottom: 8px; }
+  #banner p { font-size: 16px; color: rgba(255,255,255,0.85); margin-bottom: 18px; }
+  #banner-btns { display: flex; gap: 10px; justify-content: center; }
+  #banner-btns button { text-align: center; padding: 10px 18px; font-size: 16px; }
+  #toast { bottom: 64px; left: 50%; transform: translateX(-50%); padding: 9px 18px;
+    font-size: 15px; background: rgba(179, 38, 30, 0.92); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="game" width="1280" height="800"></canvas>
+  <div id="hud" class="panel">
+    <span id="level-name">小溪</span>
+    <span class="sep">|</span>
+    <span><b id="budget">预算 ¥560</b></span>
+    <span class="sep">|</span>
+    <span id="score">总分 0</span>
+    <span class="sep">|</span>
+    <span id="pieces">木梁 0 · 绳索 0</span>
+    <span class="sep">|</span>
+    <span id="phase">搭建中</span>
+    <span class="sep">|</span>
+    <button id="btn-sound">音效：开</button>
+  </div>
+  <div id="toolbar" class="panel">
+    <div class="group">搭桥工具</div>
+    <button data-tool="beam" class="active">木梁</button>
+    <button data-tool="rope">绳索</button>
+    <button data-tool="pin">钉子</button>
+    <button data-tool="erase">擦除</button>
+    <div class="group">操作</div>
+    <button id="btn-undo">撤销</button>
+    <button id="btn-test">开车测试</button>
+    <button id="btn-reset">重建</button>
+    <div class="group">关卡</div>
+    <div id="levels">
+      <button data-level="0" class="active">小溪</button>
+      <button data-level="1">峡谷</button>
+      <button data-level="2">大江</button>
+      <button data-level="3">自由</button>
+    </div>
+  </div>
+  <div id="help" class="panel">拖拽放木梁 / 绳索（端点会吸附到节点和锚点）· 点岸边节点打钉子固定 · 桥越省分越高</div>
+  <div id="banner" class="panel hidden">
+    <h2 id="banner-title"></h2>
+    <p id="banner-sub"></p>
+    <div id="banner-btns"></div>
+  </div>
+  <div id="toast" class="panel hidden"></div>
+</div>
+<script src="vendor/matter.min.js"></script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
